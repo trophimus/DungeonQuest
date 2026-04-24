@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target .NET 6 for Windows (required for WinForms) -->
+    <TargetFramework>net6.0-windows</TargetFramework>
+
+    <!-- Required to enable WinForms controls and forms -->
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- WinExe produces a windowed app, not a console window -->
+    <OutputType>WinExe</OutputType>
+
+    <!-- The class containing the STAThread Main() entry point -->
+    <StartupObject>DungeonQuest.Program</StartupObject>
+
+    <!-- Root namespace applied to all C# files in the project -->
+    <RootNamespace>DungeonQuest</RootNamespace>
+
+    <!-- Name of the output .exe file -->
+    <AssemblyName>DungeonQuest</AssemblyName>
+
+    <!-- Warn when a variable could be null -->
+    <Nullable>enable</Nullable>
+
+    <!-- Auto-includes System, System.Collections.Generic, etc. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <!-- Suppress TFMs support errors from any test SDK targets that may be imported
+         (helps when test SDK is present on machine but not intended for this project) -->
+    <SuppressTfmSupportBuildErrors>true</SuppressTfmSupportBuildErrors>
+  </PropertyGroup>
+
+  <!-- Test project should be its own project file under Tests/. Do not include it as content here. -->
+
+  <!--
+    NuGet Package References.
+    To install: Tools > NuGet Package Manager > Manage NuGet Packages
+    Search for "System.Data.SQLite" and install version 1.0.118.
+    Or right-click the solution and choose "Restore NuGet Packages".
+  -->
+  <ItemGroup>
+    <!-- SQLite database driver used by DatabaseManager.cs -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.0" />
+    <PackageReference Include="Microsoft.ML" Version="5.0.0" />
+    <PackageReference Include="Microsoft.ML.DataView" Version="5.0.0" />
+    <!-- Test packages belong in the test project (Tests/DungeonQuest.Tests.csproj) -->
+    <PackageReference Include="System.Data.SQLite" Version="1.0.118" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Tests\" />
+  </ItemGroup>
+
+</Project>
